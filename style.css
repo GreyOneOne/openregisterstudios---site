@@ -1,0 +1,442 @@
+/* ============================================
+   Design tokens
+   Palette pulled from the actual logo mark
+   (silver/gold on black) so the accent color
+   isn't arbitrary — it's the brand's own gold.
+   ============================================ */
+:root {
+  --color-bg: #0d0d0d;
+  --color-surface: #181818;
+  --color-border: #333333;
+  --color-border-hover: #555555;
+  --color-text: #f2f2f2;
+  --color-text-muted: #aaaaaa;
+  --color-gold: #d4a24c;
+  --color-gold-soft: rgba(212, 162, 76, 0.14);
+
+  --radius-md: 10px;
+  --radius-sm: 8px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 48px;
+  --space-5: 64px;
+
+  --max-width: 900px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================
+   Accessibility utilities
+   ============================================ */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 8px;
+  background: var(--color-gold);
+  color: #111;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 100;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.logo {
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto var(--space-3);
+}
+
+address {
+  font-style: normal;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+.eyebrow a:hover {
+  color: var(--color-gold);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0;
+  line-height: 1.15;
+}
+
+h2 {
+  font-weight: normal;
+  color: #cccccc;
+  margin-top: 8px;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+}
+
+.availability {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: 4px 14px;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.intro {
+  max-width: 680px;
+  margin: var(--space-3) auto 0;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+section {
+  margin-bottom: var(--space-4);
+}
+
+h3 {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+  position: relative;
+}
+h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 48px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+/* ============================================
+   Featured work cards
+   ============================================ */
+.links {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover,
+.card:focus-visible {
+  border-color: var(--color-gold);
+}
+.card:active {
+  transform: scale(0.99);
+}
+.card strong {
+  display: block;
+}
+.card span {
+  display: block;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+/* ============================================
+   Platform links — Coming Soon state
+   ============================================ */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.platform-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed var(--color-border);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+footer {
+  color: var(--color-text-muted);
+  margin-top: var(--space-5);
+}
+
+address {
+  font-style: normal;
+}
+
+footer a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer a:hover {
+  color: var(--color-gold);
+}
+
+/* ============================================
+   Resume confirmation modal
+   ============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  z-index: 200;
+}
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  max-width: 340px;
+  width: 100%;
+}
+.modal h4 {
+  margin: 0 0 8px;
+}
+.modal p {
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.modal-actions button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.modal-actions button:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.modal-cancel {
+  color: var(--color-text-muted) !important;
+}
+
+/* ============================================
+   Contact form
+   ============================================ */
+#contact-form {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.form-field {
+  margin-bottom: var(--space-2);
+  text-align: left;
+}
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px; /* prevents iOS auto-zoom on focus */
+  font-family: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--color-gold);
+  outline: none;
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.hidden-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.h-captcha {
+  margin-bottom: var(--space-2);
+}
+
+#submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: var(--color-gold);
+  color: #111;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+#submit-btn:hover {
+  opacity: 0.9;
+}
+#submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#form-status {
+  margin-top: var(--space-2);
+  min-height: 1.4em;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   Responsive breakpoints
+   ============================================ */
+@media (max-width: 640px) {
+  .container {
+    padding: var(--space-4) var(--space-2);
+  }
+  .hero {
+    margin-bottom: var(--space-3);
+  }
+  .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .platform-link {
+    justify-content: space-between;
+  }
+  .card {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .container {
+    padding: var(--space-5) var(--space-3);
+  }
+}

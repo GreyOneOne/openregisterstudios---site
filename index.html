@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peter Ongolo | Open Register Studios</title>
+  <meta name="description" content="Peter Ongolo is a narrative and experience designer crafting branching stories, quest structures, and interactive experiences shaped by theatre direction and cultural narrative." />
+
+  <!-- Social sharing -->
+  <meta property="og:title" content="Peter Ongolo | Open Register Studios" />
+  <meta property="og:description" content="Narrative & experience design shaped by theatre direction, player choice, and cultural narrative." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <main class="container" id="main-content">
+    <header class="hero">
+    
+      <img
+        src="assets/logo.png"
+        alt="Open Register Studios logo"
+        class="logo"
+        width="120"
+        height="120"
+        decoding="async"
+      />
+
+      <p class="eyebrow">Open Register Studios</p>
+      <h1>Peter Ongolo</h1>
+      <h2>Narrative &amp; Experience Designer</h2>
+      <p class="availability">Remote &middot; Open to distributed collaboration</p>
+      <p class="intro">
+        I design branching stories, quest structures, environmental storytelling,
+        and interactive experiences shaped by theatre direction, player choice,
+        and cultural narrative.
+      </p>
+    </header>
+
+    <section aria-labelledby="featured-work-heading">
+      <h3 id="featured-work-heading">Featured Work</h3>
+      <ul class="links">
+        <li>
+          <a href="assets/Bleeding Shadows.html" class="card" target="_blank" rel="noopener">
+            <strong>Bleeding Shadows</strong>
+            <span>Twine branching dialogue sample</span>
+          </a>
+        </li>
+        <li>
+          <a href="assets/Ongolo_Bleeding_Shadows_SQP.pdf" class="card" target="_blank" rel="noopener">
+            <strong>Story / Quest / Pitch Brief</strong>
+            <span>Design structure for interactive narrative development</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="card" id="resume-trigger" aria-haspopup="dialog">
+            <strong>Resume</strong>
+            <span>Professional background and selected experience</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="platform-links-heading">
+      <h3 id="platform-links-heading">Platform Links</h3>
+      <ul class="button-row">
+        <li>
+          <span class="platform-link" aria-disabled="true">
+            itch.io <span class="badge">Coming Soon</span>
+          </span>
+        </li>
+        <li>
+          <span class="platform-link" aria-disabled="true">
+            GitHub <span class="badge">Coming Soon</span>
+          </span>
+        </li>
+        <li>
+          <span class="platform-link" aria-disabled="true">
+            LinkedIn <span class="badge">Coming Soon</span>
+          </span>
+        </li>
+        <li>
+          <span class="platform-link" aria-disabled="true">
+            YouTube <span class="badge">Coming Soon</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <address>
+        <a href="contact.html">Contact Me</a>
+      </address>
+    </footer>
+  </main>
+
+  <!-- Resume confirmation dialog -->
+  <div class="modal-overlay" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="modal">
+      <h4 id="resume-modal-title">Open Resume</h4>
+      <p>How would you like to open Peter's resume?</p>
+      <div class="modal-actions">
+        <button type="button" id="resume-view">View in browser</button>
+        <button type="button" id="resume-download">Download PDF</button>
+        <button type="button" id="resume-cancel" class="modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const RESUME_PATH = "assets/resume.pdf";
+
+      const trigger = document.getElementById("resume-trigger");
+      const modal = document.getElementById("resume-modal");
+      const viewBtn = document.getElementById("resume-view");
+      const downloadBtn = document.getElementById("resume-download");
+      const cancelBtn = document.getElementById("resume-cancel");
+
+      function openModal() {
+        modal.hidden = false;
+        cancelBtn.focus();
+        document.addEventListener("keydown", onKeydown);
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.removeEventListener("keydown", onKeydown);
+        trigger.focus();
+      }
+
+      function onKeydown(e) {
+        if (e.key === "Escape") closeModal();
+      }
+
+      trigger.addEventListener("click", openModal);
+      cancelBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      viewBtn.addEventListener("click", function () {
+        window.open(RESUME_PATH, "_blank", "noopener");
+        closeModal();
+      });
+
+      downloadBtn.addEventListener("click", function () {
+        const a = document.createElement("a");
+        a.href = RESUME_PATH;
+        a.download = "Peter-Ongolo-Resume.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
